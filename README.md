@@ -1,10 +1,24 @@
 # textproc-cli
 
 CLI-утилита для обработки текстовых данных.  
-Вариант ЛР №8/№10: **Closure_1**. Предметная область — текстовые данные.  
+Вариант ЛР №8/№10:  **Closure_1**. Предметная область — текстовые данные.  
 Тип данных на входе — `str`. Формат файла — `.txt`, потому что данные представляют собой плоский текст.
 
 GitHub: https://github.com/schweppa/textproc-cli
+
+## Автор
+
+Бабаева Фарида, студент группы ИТ-7.
+
+## Установка/требовния к Python
+
+Вся утилита основана на базовой библиотеке Python. Дополнительные библиотеки не требуются.
+
+## Формат входного файла 
+
+Пример:
+`Привет мир!
+Это тестовый текст для анализа.`
 
 ## Структура
 
@@ -22,4 +36,5 @@ python main.py --help
 python main.py -i data/input.txt -o data/output.txt --mode process --old "мир" --new "Вселенная" --prefix "» " --min-length 4 -v
 python main.py -i data/input.txt --mode analyze --old "тест" --new "ТЕСТ" --prefix "» "
 python main.py -i data/input.txt --mode stats
+
 
