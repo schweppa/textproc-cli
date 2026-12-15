@@ -4,3 +4,6 @@ __pycache__/
 data/output.txt
 data/app.log
 .pytest_cache/
+
+*.prof
+*.out

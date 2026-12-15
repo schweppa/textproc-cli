@@ -1,0 +1,28 @@
+         7582 function calls (7458 primitive calls) in 0.024 seconds
+
+   Ordered by: cumulative time
+   List reduced from 396 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.024    0.024 C:\Users\schweppa\Desktop\lab10\textproc-cli\main.py:112(main)
+        1    0.000    0.000    0.020    0.020 C:\Users\schweppa\Desktop\lab10\textproc-cli\main.py:49(parse_args)
+        1    0.000    0.000    0.019    0.019 C:\Program Files\Python312\Lib\argparse.py:1772(__init__)
+      9/2    0.000    0.000    0.017    0.008 <frozen importlib._bootstrap>:1349(_find_and_load)
+      9/2    0.000    0.000    0.017    0.008 <frozen importlib._bootstrap>:1304(_find_and_load_unlocked)
+      9/2    0.000    0.000    0.015    0.008 <frozen importlib._bootstrap>:911(_load_unlocked)
+      5/2    0.000    0.000    0.015    0.008 <frozen importlib._bootstrap_external>:993(exec_module)
+        9    0.000    0.000    0.015    0.002 C:\Program Files\Python312\Lib\argparse.py:1451(add_argument)
+        9    0.000    0.000    0.014    0.002 C:\Program Files\Python312\Lib\argparse.py:2607(_get_formatter)
+        9    0.000    0.000    0.014    0.002 C:\Program Files\Python312\Lib\argparse.py:164(__init__)
+     20/4    0.000    0.000    0.012    0.003 <frozen importlib._bootstrap>:480(_call_with_frames_removed)
+      5/2    0.000    0.000    0.012    0.006 {built-in method builtins.exec}
+        1    0.000    0.000    0.011    0.011 C:\Program Files\Python312\Lib\shutil.py:1(<module>)
+        5    0.000    0.000    0.006    0.001 <frozen importlib._bootstrap_external>:1066(get_code)
+        9    0.000    0.000    0.005    0.001 <frozen importlib._bootstrap>:1240(_find_spec)
+        7    0.000    0.000    0.005    0.001 <frozen importlib._bootstrap_external>:1524(find_spec)
+        7    0.000    0.000    0.005    0.001 <frozen importlib._bootstrap_external>:1495(_get_spec)
+       33    0.000    0.000    0.005    0.000 <frozen importlib._bootstrap_external>:1597(find_spec)
+        3    0.000    0.000    0.005    0.002 C:\Program Files\Python312\Lib\gettext.py:616(gettext)
+        3    0.000    0.000    0.005    0.002 C:\Program Files\Python312\Lib\gettext.py:578(dgettext)
+
+
