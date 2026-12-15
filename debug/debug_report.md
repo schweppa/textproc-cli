@@ -1,0 +1,13 @@
+# Отчёт об отладке багнутого скрипта (Closure_1)
+
+Отладка выполнялась в VS Code через точки останова (breakpoints), пошаговое выполнение (Step Over / Step Into) и просмотр значений в панели Variables. `print()` для поиска багов не использовался.
+
+| № | Строка / функция | Как проявлялся | Как нашёл через отладчик | Как исправил |
+|---|---|---|---|---|
+| 1 | `create_replacer`: `text.replace(old, new, 1)` | Заменялось только первое вхождение `old`, остальные оставались без изменений. | Точка останова в `replacer`, вызов на тексте с несколькими вхождениями; в Variables видно, что после `replace` изменилась только первая подстрока. | Убрал аргумент `1`: `return text.replace(old, new)` |
+| 2 | `create_prefix_adder`: `words = text.split()` | Префикс добавлялся к каждому слову, а не к каждой строке; число префиксов равнялось числу слов. | Точка останова внутри `prefix_adder`, Step Into: в Variables `words` - список слов, а не строк. | Заменил на `lines = text.split('\n')` и `'\n'.join(prefix + line for line in lines)` |
+| 3 | `create_word_filter`: `len(word) > min_length` | Слова длиной ровно `min_length` удалялись (например, «кашу» при `min_length=5`). | Точка останова в `word_filter`: в Variables `word='кашу'`, `len(word)=5`, `min_length=5`; условие `5 > 5` даёт False. | Заменил `>` на `>=` |
+| 4 | `create_pipeline`: `for f in reversed(funcs)` | Преобразователи применялись в обратном порядке. | Точка останова в `pipeline`, Step Over по циклу: в Variables видно, что первым вызывается последний преобразователь. | Убрал `reversed`: `for f in funcs:` |
+| 5 | `TextAnalyzer.__init__(self, text, history=[])` | Два экземпляра `TextAnalyzer` делили один список истории; изменение первого влияло на второй. | Точка останова в `__init__`: в Variables у `_history` двух объектов одинаковый `id()`; после вызова `analyzer1(...)` изменилась история `analyzer2`. | Заменил mutable default: `history: List[str] | None = None`, `self._history = list(history) if history else []` |
+| 6 | `TextAnalyzer.__str__` | Возвращал адрес объекта в памяти вместо первых 50 символов текста. | Точка останова в `__str__`, Step Over: в Variables есть `self._data`, но возвращаемая строка его не использует. | Вернул `f"TextAnalyzer('{self._data[:50]}', history={self._history})"` |
+| 7 | `TextProcessor.process` | Метод возвращал `None` вместо строки. | Точка останова в `process`, Step Over до конца: в Variables `current` - строка, но при выходе функция возвращает `None`. | Добавил `return current` в конец метода |
