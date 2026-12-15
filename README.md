@@ -57,8 +57,7 @@ python main.py -i data/input.txt --mode stats
 
 Отладка выполняется через точки останова (breakpoints) в IDE:
 - VS Code: клик слева от строки → `F5`;
-- PyCharm: `Shift+F9`;
-- также доступен `pdb`.
+- PyCharm: `Shift+F9`
 
 Исправленный скрипт: `debug/buggy_textproc_fixed.py`.
 Отчёт об отладке 7 багов: `debug/debug_report.md`.
