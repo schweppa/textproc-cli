@@ -20,6 +20,7 @@ GitHub: https://github.com/schweppa/textproc-cli
 ```bash
 Привет мир!
 Это тестовый текст для анализа.
+```
 
 ## Структура
 
